@@ -1,0 +1,124 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f7;
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+.container {
+  max-width: 420px;
+  margin: 60px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.wide {
+  max-width: 700px;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #333;
+}
+
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+button {
+  background: #4a6cf7;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #3a57d6;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-buttons button {
+  background: #e0e4f7;
+  color: #333;
+}
+
+.tab-buttons button.active {
+  background: #4a6cf7;
+  color: white;
+}
+
+#message {
+  text-align: center;
+  color: #d33;
+  min-height: 20px;
+}
+
+/* Calendar grid */
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-day-name {
+  text-align: center;
+  font-weight: bold;
+  color: #777;
+}
+
+.cal-day {
+  text-align: center;
+  padding: 12px 0;
+  border-radius: 6px;
+  background: #f0f2ff;
+  cursor: pointer;
+}
+
+.cal-day:hover {
+  background: #4a6cf7;
+  color: white;
+}
+
+.cal-day.empty {
+  background: transparent;
+  cursor: default;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-bar button {
+  width: auto;
+  padding: 8px 14px;
+}
+
+a.back-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #4a6cf7;
+  text-decoration: none;
+}

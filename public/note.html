@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notebook - My Diary App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container wide">
+    <a href="calendar.html" class="back-link">&laquo; Back to Calendar</a>
+    <h1 id="dateHeading">Notebook</h1>
+
+    <div class="tab-buttons">
+      <button id="diaryTabBtn" class="active" onclick="showTab('diary')">📔 Diary (what happened today)</button>
+      <button id="notesTabBtn" onclick="showTab('notes')">📝 Notes</button>
+    </div>
+
+    <textarea id="diaryBox" rows="10" placeholder="Write what happened on this day..."></textarea>
+    <textarea id="notesBox" rows="10" placeholder="Write any notes here..." style="display:none;"></textarea>
+
+    <button id="saveBtn">Save</button>
+    <p id="message"></p>
+  </div>
+
+  <script src="js/note.js"></script>
+</body>
+</html>
