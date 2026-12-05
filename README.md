@@ -1,81 +1,73 @@
-# My Diary App (Node.js + Express + File System)
+# My Diary App
 
-A simple web app with:
-1. **Login / Register page** (email + password)
-2. **Calendar page** — shows a month, click any date
-3. **Notebook page** — for that date, choose between two options:
-   - **Diary** — what happened on that day
-   - **Notes** — plain notes, like a notebook
-
-No database is used. Everything is saved with the Node.js **`fs`** (file
-system) module, exactly as taught in class — `fs.readFileSync`,
-`fs.writeFileSync`, `fs.existsSync`, `fs.mkdirSync`.
-
-## How to run it
-
-```
-npm install
-npm start
-```
-
-Then open `http://localhost:3000` in your browser.
+A beginner-friendly diary app with a plain HTML/CSS/JavaScript frontend and a Node.js, Express, and MongoDB backend.
 
 ## Folder structure
 
-```
+```text
 diary-app/
-  server.js          <- all backend code (routes, fs logic)
-  package.json       <- lists our two dependencies
-  public/            <- everything the browser loads
-    index.html       <- login/register page
-    calendar.html    <- calendar page
-    note.html        <- diary/notes page
+  backend/
+    .env.example
+    package.json
+    server.js
+    middleware/
+      requireLogin.js
+    models/
+      Entry.js
+      User.js
+    routes/
+      authRoutes.js
+      entryRoutes.js
+  frontend/
+    index.html
+    calendar.html
+    note.html
     style.css
     js/
-      login.js       <- talks to /api/login and /api/register
-      calendar.js    <- draws the calendar, handles date clicks
-      note.js        <- loads/saves diary & notes for one date
-  data/              <- created automatically when the app runs
-    users.json       <- list of registered users (password is hashed)
-    entries/
-      <user_folder>/
-        2026-12-05.json   <- { "diary": "...", "notes": "..." }
+      config.js
+      login.js
+      calendar.js
+      note.js
 ```
 
-## How to explain this to your teacher (simple version)
+## Run the backend
 
-**1. Login/Register**
-- When you register, `server.js` reads `data/users.json` with
-  `fs.readFileSync`, adds your email + a hashed password, and writes
-  it back with `fs.writeFileSync`. We never save the real password —
-  only a scrambled version made with `crypto.createHash('sha256')`.
-- When you log in, the server checks your email/password against
-  `users.json` and remembers you are logged in using a **session**
-  (a small cookie in your browser).
+1. Make sure MongoDB is running locally.
+2. Open a terminal in `backend/` and install the packages:
 
-**2. Calendar**
-- `calendar.js` (plain JavaScript, no library) works out how many
-  days are in the current month and draws a box for each day.
-- Clicking a day sends you to `note.html?date=2026-12-05`.
+   ```sh
+   npm install
+   ```
 
-**3. Notebook (Diary / Notes)**
-- Every date has its own small JSON file, e.g.
-  `data/entries/your_email/2026-12-05.json`.
-- The two buttons (Diary / Notes) just switch which text box is shown.
-- Clicking **Save** sends the text to the server, which uses
-  `fs.writeFileSync` to save it inside that date's JSON file — so your
-  diary entry and your notes for the same day are kept separately but
-  in one file.
-- Clicking a date again later reads the same file back with
-  `fs.readFileSync` and fills in what you wrote before.
+3. Copy `.env.example` to `.env` and set the values:
 
-**4. Why no database?**
-Because the assignment asked us to use the file system module (`fs`)
-like we learned in class, instead of MongoDB/MySQL. Each user and
-each day's entry is simply a `.json` text file on disk.
+   ```text
+   MONGO_URI=mongodb://127.0.0.1:27017/diaryApp
+   PORT=5000
+   SESSION_SECRET=some-secret-string
+   ```
 
-## Notes / possible improvements (mention if asked)
-- Passwords are hashed but not "salted" — in a real app you'd use
-  something like `bcrypt` for stronger security.
-- Right now `express-session` keeps sessions in memory, so logins
-  reset if the server restarts — fine for a class project.
+4. Start the server from `backend/`:
+
+   ```sh
+   node server.js
+   ```
+
+The backend prints a message when it connects to MongoDB and when it starts listening.
+
+## Run the frontend
+
+Serve the `frontend/` folder on port 5500. For example, from the project folder use VS Code Live Server and set its port to 5500, or run:
+
+```sh
+npx serve frontend -l 5500
+```
+
+Then open `http://localhost:5500`. The backend allows the local `localhost:5500` and `127.0.0.1:5500` frontend addresses. The API address is set in `frontend/js/config.js`.
+
+## How the app works
+
+- Register and login send requests to the Express API. Passwords are hashed with bcrypt before they are stored.
+- Express sessions remember the signed-in user in a browser cookie.
+- The calendar is drawn with vanilla JavaScript. Selecting a date opens that day's notebook page.
+- A MongoDB entry stores both diary and notes text for one user and one date. A unique index prevents duplicate entries for that pair.
