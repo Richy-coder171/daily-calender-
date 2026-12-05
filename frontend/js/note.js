@@ -1,12 +1,9 @@
-// Read the selected date from a URL such as note.html?date=2026-12-05.
 const query = new URLSearchParams(window.location.search);
 const now = new Date();
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-// If this page is opened directly, use today's date so Save still has a date.
 const selectedDate = query.get('date') || today;
 let activeTab = 'diary';
 
-// Check the session and load saved text for the selected date.
 async function loadEntry() {
   const message = document.getElementById('message');
   try {
@@ -38,7 +35,6 @@ async function loadEntry() {
   }
 }
 
-// Switch between the diary and notes text boxes.
 function showTab(tab) {
   activeTab = tab;
   const diaryBox = document.getElementById('diaryBox');
@@ -59,7 +55,6 @@ function showTab(tab) {
   }
 }
 
-// Send the active text box to the backend for this date.
 document.getElementById('saveBtn').addEventListener('click', async () => {
   const message = document.getElementById('message');
   const content = activeTab === 'diary'

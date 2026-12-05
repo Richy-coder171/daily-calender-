@@ -5,7 +5,6 @@ const User = require('../models/User');
 const router = express.Router();
 const SALT_ROUNDS = 10;
 
-// Register a user after checking that the email is not already in MongoDB.
 router.post('/register', async (req, res) => {
   try {
     const email = req.body.email && req.body.email.trim().toLowerCase();
@@ -26,7 +25,6 @@ router.post('/register', async (req, res) => {
 
     res.json({ message: 'Registered successfully. You can log in now.' });
   } catch (error) {
-    // The unique index also handles two registrations arriving at once.
     if (error.code === 11000) {
       return res.status(400).json({ error: 'This email is already registered.' });
     }
@@ -35,7 +33,6 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// Check the email and password, then save the user's ID in their session.
 router.post('/login', async (req, res) => {
   try {
     const email = req.body.email && req.body.email.trim().toLowerCase();
@@ -58,7 +55,6 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// End the session so the browser's session cookie is no longer valid.
 router.post('/logout', (req, res) => {
   req.session.destroy((error) => {
     if (error) {
@@ -71,7 +67,6 @@ router.post('/logout', (req, res) => {
   });
 });
 
-// Let the frontend decide whether to show the calendar or login page.
 router.get('/check-auth', (req, res) => {
   res.json({ loggedIn: Boolean(req.session.userId) });
 });

@@ -1,4 +1,3 @@
-// Load settings from backend/.env so secrets and database URLs stay out of code.
 require('dotenv').config();
 
 const express = require('express');
@@ -29,32 +28,26 @@ app.use(cors({
 
 app.use(express.json());
 
-// Render runs behind a proxy; trust it so secure cookies work over HTTPS.
 app.set('trust proxy', 1);
 
-// Sessions let the server remember which user signed in using a cookie.
 const isProduction = process.env.NODE_ENV === 'production';
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   cookie: {
-    // Different domains need sameSite none and secure cookies; HTTPS is required.
     sameSite: isProduction ? 'none' : 'lax',
     secure: isProduction
   }
 }));
 
-// Render can request this URL to check that the backend is alive.
 app.get('/', (req, res) => {
   res.json({ status: 'Diary backend is running' });
 });
 
-// Keep all API addresses together under /api.
 app.use('/api', authRoutes);
 app.use('/api', entryRoutes);
 
-// Connect to MongoDB before accepting requests.
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log('Connected to MongoDB.');

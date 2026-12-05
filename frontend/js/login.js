@@ -1,4 +1,3 @@
-// Show one form and hide the other when the user changes tabs.
 function showTab(tab) {
   const loginForm = document.getElementById('loginForm');
   const registerForm = document.getElementById('registerForm');
@@ -20,7 +19,6 @@ function showTab(tab) {
   document.getElementById('message').textContent = '';
 }
 
-// Send the login form to the backend. Credentials allow the session cookie.
 document.getElementById('loginForm').addEventListener('submit', async (event) => {
   event.preventDefault();
   const email = document.getElementById('loginEmail').value;
@@ -46,7 +44,6 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
   }
 });
 
-// Create an account, then show the login form.
 document.getElementById('registerForm').addEventListener('submit', async (event) => {
   event.preventDefault();
   const email = document.getElementById('registerEmail').value;

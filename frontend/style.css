@@ -67,7 +67,6 @@ button:hover {
   min-height: 20px;
 }
 
-/* Calendar grid */
 .cal-header {
   display: flex;
   justify-content: space-between;

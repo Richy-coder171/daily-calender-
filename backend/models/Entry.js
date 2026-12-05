@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// Each document stores one user's diary and notes for one calendar date.
 const entrySchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -22,7 +21,6 @@ const entrySchema = new mongoose.Schema({
   }
 });
 
-// A user can have only one diary/notes document for each date.
 entrySchema.index({ userId: 1, date: 1 }, { unique: true });
 
 module.exports = mongoose.model('Entry', entrySchema);

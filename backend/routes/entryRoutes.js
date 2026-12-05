@@ -5,7 +5,6 @@ const requireLogin = require('../middleware/requireLogin');
 const router = express.Router();
 const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
 
-// Load the signed-in user's diary and notes for one date.
 router.get('/entry/:date', requireLogin, async (req, res) => {
   try {
     const date = req.params.date;
@@ -25,7 +24,6 @@ router.get('/entry/:date', requireLogin, async (req, res) => {
   }
 });
 
-// Save either the diary text or notes text without replacing the other field.
 router.post('/entry/:date', requireLogin, async (req, res) => {
   try {
     const date = req.params.date;
@@ -38,7 +36,6 @@ router.post('/entry/:date', requireLogin, async (req, res) => {
       return res.status(400).json({ error: 'Provide diary or notes text to save.' });
     }
 
-    // The user ID and date choose one document; only the selected text field changes.
     await Entry.findOneAndUpdate(
       { userId: req.session.userId, date },
       {
