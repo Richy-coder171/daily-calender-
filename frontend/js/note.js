@@ -1,16 +1,14 @@
 // Read the selected date from a URL such as note.html?date=2026-12-05.
 const query = new URLSearchParams(window.location.search);
-const selectedDate = query.get('date');
+const now = new Date();
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+// If this page is opened directly, use today's date so Save still has a date.
+const selectedDate = query.get('date') || today;
 let activeTab = 'diary';
 
 // Check the session and load saved text for the selected date.
 async function loadEntry() {
   const message = document.getElementById('message');
-  if (!selectedDate) {
-    message.textContent = 'No date selected.';
-    return;
-  }
-
   try {
     const authResponse = await fetch(`${API_BASE_URL}/api/check-auth`, {
       credentials: 'include'
@@ -64,11 +62,6 @@ function showTab(tab) {
 // Send the active text box to the backend for this date.
 document.getElementById('saveBtn').addEventListener('click', async () => {
   const message = document.getElementById('message');
-  if (!selectedDate) {
-    message.textContent = 'No date selected.';
-    return;
-  }
-
   const content = activeTab === 'diary'
     ? document.getElementById('diaryBox').value
     : document.getElementById('notesBox').value;
