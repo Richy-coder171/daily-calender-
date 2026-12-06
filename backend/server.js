@@ -13,6 +13,10 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   'http://localhost:5500',
   'http://127.0.0.1:5500',
+  'https://daily-calendar-git-version-2-acexplayer77-8180s-projects.vercel.app',
+  'https://daily-calendar-liard.vercel.app',
+  'https://daily-calendar-acexplayer77-8180s-projects.vercel.app',
+  'https://daily-calendar-git-main-acexplayer77-8180s-projects.vercel.app',
   process.env.FRONTEND_URL
 ].filter(Boolean);
 
